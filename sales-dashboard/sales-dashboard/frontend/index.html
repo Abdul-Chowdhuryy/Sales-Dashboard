@@ -1,0 +1,12 @@
+
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Sales Dashboard</title></head><body>
+<h1>Sales Dashboard</h1>
+<canvas id="chart" width="600" height="300"></canvas>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+fetch('/api/sales').then(r=>r.json()).then(d=>{
+  const ctx = document.getElementById('chart').getContext('2d');
+  new Chart(ctx, {type:'line', data:{labels:d.labels, datasets:[{label:'Sales', data:d.values, fill:false}]}});
+});
+</script>
+</body></html>
